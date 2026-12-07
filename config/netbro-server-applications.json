@@ -1,0 +1,10 @@
+{
+  "applications": [
+    {
+      "application_id": "netbro"
+    },
+    {
+      "application_id": "netbro-server-app"
+    }
+  ]
+}

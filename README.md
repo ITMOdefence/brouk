@@ -168,6 +168,31 @@ make check     # генератор, L1, L2, отказы, L3
 | `METADATA` | `config/applications.json` | другой каталог приложений |
 | `SALT` | `secret.salt` | своя соль для секретов |
 
+### Серверный обмен NetBro
+
+Профиль [`config/netbro-server.json`](config/netbro-server.json) разрешает
+`netbro` отправлять адресные запросы одному экземпляру `netbro-server-app`.
+Серверное приложение обрабатывает `netbro.join`, `netbro.upsert_marker`
+и `netbro.delete_marker`, работает с БД и возвращает результат через `msgserv`.
+Успешная постановка в очередь `msgserv` означает только, что запрос передан
+на обработку. NetBro рассылает изменение после ответа серверного приложения
+об успешной записи.
+
+После `make vendor` соберите отдельный серверный `msgserv` с профилем и
+[каталогом двух ID](config/netbro-server-applications.json).
+
+```sh
+make all CONFIG=config/netbro-server.json METADATA=config/netbro-server-applications.json
+```
+
+Генератор запишет два отдельных значения `PUNOS_MSG_SECRET` в
+`build/generated/environment.json`. Передайте `netbro` и `netbro-server-app`
+каждому его значение при запуске. При сборке серверного образа PUNos
+зарегистрируйте эти ID в каталоге приложений образа, настройте запуск обоих
+процессов и включите те же права в выбранный профиль `msgserv`. Запускайте
+один экземпляр `netbro-server-app`, чтобы вызовы по ID однозначно находили
+адресата. Файл окружения и соль хранятся вне Git.
+
 ### Секреты
 
 Секрет приложения выводится из солёного хэша его `application_id`:

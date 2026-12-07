@@ -1,0 +1,16 @@
+{
+  "applications": {
+    "netbro": {
+      "call_targets": [
+        "netbro-server-app"
+      ]
+    },
+    "netbro-server-app": {
+      "serve_methods": [
+        "netbro.join",
+        "netbro.upsert_marker",
+        "netbro.delete_marker"
+      ]
+    }
+  }
+}
